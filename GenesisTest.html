@@ -1,0 +1,311 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vessel Service Report</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; color: #333; max-width: 500px; margin: 20px auto; padding: 0 15px; background-color: #f4f4f4; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .question { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        .question label { display: block;  margin-bottom: 5px; }
+        .section > label { font-weight:bold;}
+        .options { display: flex; justify-content: space-between; font-size: 0.8em; font-weight: normal; }
+        .options label { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+        input[type="radio"] { margin-bottom: 5px; transform: scale(1.2); }
+        textarea { width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; box-sizing: border-box; }
+        button { color: black; font-weight:bold; border: none; padding: 12px 20px; width: 100%; border-radius: 4px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+        .info { font-size: 0.7em; color: #666; text-align: center; margin-top: 20px; }
+        
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h3>Genesis Solutions: Service Feedback</h3>
+    <div class="muted">Complete feedback for 5 vessel deliveries to unlock <b>10% off </b>your next order, capped at $X.</div>
+    <form action="#" method="POST">
+        <p class="muted"><b>*Required Section</b></p>
+        <div class="section">
+            <label>Overall Service Level</label>    
+            <div class="options">
+                <label><input type="radio" name="q1" value="1" required>Excellent</label>
+                <label><input type="radio" name="q1" value="2">Good</label>
+                <label><input type="radio" name="q1" value="3">Average</label>
+                <label><input type="radio" name="q1" value="4">Poor</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <label>Quality of Products/ Services & Pricing</label>
+            <div class="options">
+                <label><input type="radio" name="q2" value="1">Excellent</label>
+                <label><input type="radio" name="q2" value="3">Good</label>
+                <label><input type="radio" name="q2" value="4">Average</label>
+                <label><input type="radio" name="q2" value="5">Poor</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <label>Responsiveness</label>
+            <div class="options">
+                <label><input type="radio" name="q4" value="1">Excellent</label>
+                <label><input type="radio" name="q4" value="3">Good</label>
+                <label><input type="radio" name="q4" value="4">Average</label>
+                <label><input type="radio" name="q4" value="5">Poor</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <label>Safety</label>
+            <div class="options">
+                <label><input type="radio" name="q5" value="1">Excellent</label>
+                <label><input type="radio" name="q5" value="3">Good</label>
+                <label><input type="radio" name="q5" value="4">Average</label>
+                <label><input type="radio" name="q5" value="5">Poor</label>
+            </div>
+        </div>
+
+        <form action="#" method="POST">
+            <div class="section">
+                <label>Additional Comments</label>
+                <textarea name="returns" rows="2" placeholder="Enter here..."></textarea>
+            </div>
+        </form>
+    </form>
+</div>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vessel Service Report</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.4; color:#333; max-width: 680px; margin: 20px auto; padding: 0 15px; background:#f4f4f4; }
+    .card { background:#fff; padding:18px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.08); margin-bottom: 14px; }
+    h3 { margin: 0 0 10px; }
+    .muted { color:#666; font-size: 0.85em; }
+    .section { margin-top: 14px; padding-top: 12px; border-top: 1px solid #eee; }
+    .row { display:grid; grid-template-columns: 1.1fr 0.8fr 0.5fr 0.9fr 1.2fr 32px; gap: 8px; align-items: center; margin: 8px 0; }
+    .row > * { min-width: 0; }
+    label { font-weight: 700; display:block; margin-bottom: 6px; }
+    input, select, textarea { width: 100%; padding: 10px; border:1px solid #ccc; border-radius:8px; box-sizing:border-box; font-size: 14px; }
+    textarea { resize: vertical; }
+    .btn { display:inline-block; padding:10px 12px; border:0; border-radius:8px; cursor:pointer; font-weight:700; }
+    .btn-add { width: 100%; margin-top: 6px; }
+    .btn-primary { width:100%; margin-top: 12px; padding:12px; font-size: 16px; }
+    .btn-danger { background:#fff; border:1px solid #ddd; }
+    .btn-danger:active { transform: scale(0.99); }
+    .note { font-size: 0.85em; color:#666; margin-top: 6px; }
+
+    /* Mobile: stack fields */
+    @media (max-width: 640px) {
+      .row { grid-template-columns: 1fr 1fr; }
+      .row .span2 { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+
+<form id="mainForm" action="#" method="POST">
+
+  <div class="card">
+    <h3>Vessel Call Report</h3>
+    <div class="muted">Please enter only what applies. If none, leave blank.</div>
+
+    <!-- Returned -->
+    <div class="section">
+      <label>Returned Items</label>
+      <div id="returnedList"></div>
+      <button type="button" class="btn btn-add" onclick="addRow('returnedList')">Add Item</button>
+    </div>
+
+    <!-- Name of Feedback Officer/ Designation -->
+    <form action="#" method="POST">
+        <div class="section two-col">
+            <div>
+              <label for="officerName">Name of Feedback Officer / Designation</label>
+              <input id="officerName" name="officerName" type="text" required placeholder="Enter here...">
+            </div>
+    <!-- Date -->
+            <div>
+              <label for="serviceDate">Date</label>
+              <input id="serviceDate" type="date" name="serviceDate" required>
+            </div>
+          </div>
+          
+    </form>
+   
+    <!-- Signature -->
+    <div class="section">
+      <label>Signature / Acknowledgement</label>
+      <canvas id="sig" width="300" height="120"style="border:1px solid #ccc; border-radius:6px;"></canvas>
+      <button type="button" onclick="clearSig()">Clear</button>
+      <input type="hidden" name="signatureData" id="signatureData">    </div>
+       <!-- Hidden JSON payload (so backend can parse cleanly) -->
+        <input type="hidden" id="payloadJson" name="payloadJson" value=""/>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+
+    
+
+  <div class="card muted" style="text-align:center;">
+    Maritime Low-Data Mode (no attachments).
+  </div>
+    <script>
+        const c = document.getElementById("sig");
+        const ctx = c.getContext("2d");
+        let drawing = false;
+        
+        c.onpointerdown = () => drawing = true;
+        c.onpointerup = () => drawing = false;
+        c.onpointermove = e => {
+        if (!drawing) return;
+        ctx.lineTo(e.offsetX, e.offsetY);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(e.offsetX, e.offsetY);
+        };
+        
+        function clearSig(){
+        ctx.clearRect(0,0,c.width,c.height);
+        }
+        
+        document.querySelector("form").onsubmit = () => {
+        document.getElementById("signatureData").value = c.toDataURL();
+        };
+    </script> 
+</form>
+
+<script>
+  // Common reasons (edit to match your SOP)
+  const REASONS = [
+    "Returned (unused)",
+    "Wrong item supplied",
+    "Missing item",
+    "Damaged item",
+    "Expired / near expiry",
+    "Offland",
+    "Other"
+  ];
+
+  // Build one row UI
+  function buildRow(isOffland=false) {
+    const row = document.createElement("div");
+    row.className = "row";
+
+    // D/O or Invoice
+    const docNo = document.createElement("input");
+    docNo.placeholder = "D/O or Invoice No";
+    docNo.dataset.field = "docNo";
+
+    // Item No
+    const itemNo = document.createElement("input");
+    itemNo.placeholder = "Item No";
+    itemNo.dataset.field = "itemNo";
+
+    // Qty (optional)
+    const qty = document.createElement("input");
+    qty.type = "number";
+    qty.min = "0";
+    qty.placeholder = "Qty";
+    qty.dataset.field = "qty";
+
+    // Reason (dropdown) – optional for offland, but still helpful
+    const reason = document.createElement("select");
+    reason.dataset.field = "reason";
+    const defaultOpt = document.createElement("option");
+    defaultOpt.value = "";
+    defaultOpt.textContent = isOffland ? "Reason (optional)" : "Reason";
+    reason.appendChild(defaultOpt);
+
+    REASONS.forEach(r => {
+      const opt = document.createElement("option");
+      opt.value = r;
+      opt.textContent = r;
+      reason.appendChild(opt);
+    });
+
+    // Description
+    const desc = document.createElement("input");
+    desc.placeholder = "Description (optional)";
+    desc.dataset.field = "desc";
+
+    // Remove button
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "btn btn-danger";
+    del.textContent = "✕";
+    del.title = "Remove row";
+    del.onclick = () => row.remove();
+
+    // Mobile stacking helper
+    if (window.matchMedia("(max-width: 640px)").matches) {
+      desc.classList.add("span2");
+    }
+
+    row.appendChild(docNo);
+    row.appendChild(itemNo);
+    row.appendChild(qty);
+    row.appendChild(reason);
+    row.appendChild(desc);
+    row.appendChild(del);
+
+    return row;
+  }
+
+  // Add a row into a target list
+  function addRow(listId, isOffland=false) {
+    const list = document.getElementById(listId);
+    list.appendChild(buildRow(isOffland));
+  }
+
+  // Collect rows into JSON for clean backend processing
+  function collectList(listId) {
+    const list = document.getElementById(listId);
+    const rows = Array.from(list.querySelectorAll(".row"));
+    return rows.map(r => {
+      const obj = {};
+      r.querySelectorAll("input, select").forEach(el => {
+        obj[el.dataset.field] = (el.value || "").trim();
+      });
+      return obj;
+    }).filter(x => x.docNo || x.itemNo || x.desc || x.qty || x.reason);
+  }
+
+  // Default: start with 1 row each to hint user
+  addRow("returnedList");
+  addRow("missingDamagedList");
+  addRow("offlandList", true);
+
+  // On submit: pack everything into payloadJson
+  document.getElementById("mainForm").addEventListener("submit", function(e) {
+    const payload = {
+      returned: collectList("returnedList"),
+      missingDamaged: collectList("missingDamagedList"),
+      offland: collectList("offlandList"),
+      additionalNotes: (document.querySelector('[name="additionalNotes"]').value || "").trim(),
+      signedBy: (document.querySelector('[name="signedBy"]').value || "").trim()
+    };
+    document.getElementById("payloadJson").value = JSON.stringify(payload);
+    // Let the form submit normally to your backend
+  });
+</script>
+
+</body>
+</html>
+
+<div class="info">
+    Genesis Solutions<br>
+    Maritime Low-Data Mode: ~2KB<br>
+    Estimated Satellite Cost: < $0.02
+</div>
+
+</body>
+</html>
